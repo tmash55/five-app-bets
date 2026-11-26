@@ -55,7 +55,7 @@ export function accountLine(s: Pick<AccountState, 'phase' | 'problem' | 'savedAt
       return "Your game is saved on this device. Accounts aren't set up in this build.";
     case 'starting':
     case 'signedOut':
-      return 'Your game is saved on this device.';
+      return 'Your game is saved on this device. A grown-up can sign in to keep it safe.';
     case 'signingIn':
       return 'Signing in…';
     case 'syncing':
@@ -112,15 +112,8 @@ export function AccountRow({ onOpen, note }: { onOpen: () => void; /** small pri
       {choose ? (
         <GhostButton label="PICK ONE" icon="swap" tube="gold" small onPress={account.showChoice} accessibilityLabel="Pick which saved game to keep, for grown-ups" />
       ) : (
-        // with accounts off the sheet still holds the grown-ups' coin gift, so the way in stays
-        <GhostButton
-          label={phase === 'signedIn' ? 'MANAGE' : phase === 'off' ? 'GROWN-UPS' : 'SIGN IN'}
-          icon="lock"
-          tube="violet"
-          small
-          onPress={onOpen}
-          accessibilityLabel="Account, for grown-ups"
-        />
+        // one door for grown-ups whatever the account is doing: the sheet behind it holds the account and the coin gift
+        <GhostButton label="GROWN-UPS" icon="lock" tube="violet" small onPress={onOpen} accessibilityLabel="For grown-ups: the account and gift coins" />
       )}
     </Well>
   );
@@ -261,7 +254,7 @@ export function AccountSheet({ onClose }: { onClose: () => void }) {
     <Popup tube="violet" width={px(460)} onDismiss={close} style={styles.center}>
       <View style={styles.title}>
         <Glow face="display" size="title" tube="violet" track="close">
-          ACCOUNT
+          GROWN-UPS
         </Glow>
         {phase === 'signedIn' && <Tag label="SIGNED IN" tube="green" small />}
       </View>
